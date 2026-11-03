@@ -39,8 +39,6 @@ fn main() {
             "dragonfly"
         } else if target.contains("freebsd") {
             "freebsd"
-        } else if target.contains("dragonfly") {
-            "dragonfly"
         } else if target.contains("illumos") {
             "illumos"
         } else if target.contains("ios") {
