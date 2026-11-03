@@ -2,7 +2,7 @@ use std::ffi::{CStr, CString};
 use std::iter::FusedIterator;
 use std::net::{IpAddr, TcpStream};
 use std::os::fd::FromRawFd;
-use std::os::raw::c_int;
+use std::os::raw::{c_char, c_int};
 
 use libtailscale_sys::*;
 
@@ -143,7 +143,7 @@ impl Tailscale {
     /// The result is typically an IPv4 and an IPv6 address, but may be empty
     /// or contain any number of addresses.
     pub fn get_ips(&self) -> Result<Vec<IpAddr>, String> {
-        let mut buf = [0i8; 1024];
+        let mut buf: [c_char; _] = [0; 1024];
         let ret = unsafe { tailscale_getips(self.inner, buf.as_mut_ptr(), buf.len()) };
         if ret != 0 {
             Err(self.last_error())
@@ -318,7 +318,7 @@ impl<'a> Listener<'a> {
     /// The `conn` should be a raw file descriptor obtained from [`Listener::accept_raw`]
     /// or the raw fd of a `TcpStream` returned by [`Listener::accept`].
     pub fn get_remote_addr(&self, conn: tailscale_conn) -> Result<IpAddr, String> {
-        let mut buf = [0i8; 256];
+        let mut buf: [c_char; _] = [0; 256];
         let ret =
             unsafe { tailscale_getremoteaddr(self.listener, conn, buf.as_mut_ptr(), buf.len()) };
         if ret != 0 {
